@@ -1,7 +1,8 @@
 import { clerkMiddleware } from "@clerk/hono";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import test from "./routes/test";
+import todo from "./routes/todo";
+
 const app = new Hono<{ Bindings: Env }>()
 	.basePath("/api")
 	.use("*", async (c, next) => {
@@ -17,7 +18,7 @@ const app = new Hono<{ Bindings: Env }>()
 		})(c, next);
 	})
 
-	.route("/test", test);
+	.route("/todo", todo);
 
 export default app;
 export type AppType = typeof app;
