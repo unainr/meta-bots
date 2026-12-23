@@ -2,14 +2,9 @@
 	"name": "@bots/server",
 	"type": "module",
 	"main": "src/index.ts",
-	"types": "./dist/src/index.d.ts",
-	"exports": {
-		".": {
-			"types": "./dist/src/index.d.ts"
-		}
-	},
+	"types": "src/index.ts",
 	"scripts": {
-		"dev": "concurrently -n api,types \"cf dev\" \"tsc -p tsconfig.build.json --watch --preserveWatchOutput\"",
+		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",
 		"db:push": "drizzle-kit push",

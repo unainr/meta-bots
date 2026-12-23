@@ -1,6 +1,7 @@
 import { client } from "@/lib/hono";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { InferRequestType, InferResponseType } from "hono/client";
+
 type ResponseType = InferResponseType<typeof client.api.todo.$post, 201>;
 type RequestType = InferRequestType<typeof client.api.todo.$post>["json"];
 
